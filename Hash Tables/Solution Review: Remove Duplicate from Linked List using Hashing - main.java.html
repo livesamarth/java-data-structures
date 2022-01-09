@@ -1,0 +1,68 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="1894.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #cacaca; -webkit-text-stroke: #cacaca}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #4f7b3d; -webkit-text-stroke: #4f7b3d}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #cacaca; -webkit-text-stroke: #cacaca; min-height: 16.0px}
+    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #c27e65; -webkit-text-stroke: #c27e65}
+    p.p5 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #d4d4d4; -webkit-text-stroke: #d4d4d4}
+    span.s1 {font-kerning: none; color: #4689cc; background-color: #171717; -webkit-text-stroke: 0px #4689cc}
+    span.s2 {font-kerning: none; background-color: #171717}
+    span.s3 {font-kerning: none; color: #d4d4d4; background-color: #171717; -webkit-text-stroke: 0px #d4d4d4}
+    span.s4 {font-kerning: none; color: #cacaca; background-color: #171717; -webkit-text-stroke: 0px #cacaca}
+    span.s5 {font-kerning: none}
+    span.s6 {font-kerning: none; color: #4f7b3d; background-color: #171717; -webkit-text-stroke: 0px #4f7b3d}
+    span.s7 {font-kerning: none; color: #a7c598; background-color: #171717; -webkit-text-stroke: 0px #a7c598}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">class</span><span class="s2"> RemoveDuplicatesChallenge </span><span class="s3">{</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s1">public</span><span class="s2"> </span><span class="s1">static</span><span class="s2"> </span><span class="s3">&lt;</span><span class="s2">V</span><span class="s3">&gt;</span><span class="s2"> </span><span class="s1">void</span><span class="s2"> removeDuplicatesWithHashing</span><span class="s3">(</span><span class="s2">SinglyLinkedList</span><span class="s3">&lt;</span><span class="s2">V</span><span class="s3">&gt;</span><span class="s2"> list</span><span class="s3">)</span><span class="s2"> </span><span class="s3">{</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>SinglyLinkedList</span><span class="s3">&lt;</span><span class="s2">V</span><span class="s3">&gt;.</span><span class="s2">Node current </span><span class="s3">=</span><span class="s2"> list</span><span class="s3">.</span><span class="s2">getHeadNode</span><span class="s3">();</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>SinglyLinkedList</span><span class="s3">&lt;</span><span class="s2">V</span><span class="s3">&gt;.</span><span class="s2">Node prevNode </span><span class="s3">=</span><span class="s2"> list</span><span class="s3">.</span><span class="s2">getHeadNode</span><span class="s3">();</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s2">//will store all the elements that we observe once</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>HashSet</span><span class="s3">&lt;</span><span class="s2">V</span><span class="s3">&gt;</span><span class="s2"> visitedNodes </span><span class="s3">=</span><span class="s2"> </span><span class="s1">new</span><span class="s2"> HashSet</span><span class="s3">&lt;</span><span class="s2">V</span><span class="s3">&gt;();</span></p>
+<p class="p3"><span class="s5"></span><br></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s1">if</span><span class="s2"> </span><span class="s3">(!</span><span class="s2">list</span><span class="s3">.</span><span class="s2">isEmpty</span><span class="s3">()</span><span class="s2"> </span><span class="s3">&amp;&amp;</span><span class="s2"> current</span><span class="s3">.</span><span class="s2">nextNode </span><span class="s3">!=</span><span class="s2"> null</span><span class="s3">)</span><span class="s2"> </span><span class="s3">{</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">            </span></span><span class="s1">while</span><span class="s2"> </span><span class="s3">(</span><span class="s2">current </span><span class="s3">!=</span><span class="s2"> null</span><span class="s3">)</span><span class="s2"> </span><span class="s3">{</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">                </span></span><span class="s2">//check if already visited then delete this node</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">                </span></span><span class="s1">if</span><span class="s2"> </span><span class="s3">(</span><span class="s2">visitedNodes</span><span class="s3">.</span><span class="s2">contains</span><span class="s3">(</span><span class="s2">current</span><span class="s3">.</span><span class="s2">data</span><span class="s3">))</span><span class="s2"> </span><span class="s3">{</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">                    </span></span><span class="s2">//deleting the node by undating the pointer of previous node</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">                    </span>prevNode</span><span class="s3">.</span><span class="s2">nextNode </span><span class="s3">=</span><span class="s2"> current</span><span class="s3">.</span><span class="s2">nextNode</span><span class="s3">;</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">                    </span>current </span><span class="s3">=</span><span class="s2"> current</span><span class="s3">.</span><span class="s2">nextNode</span><span class="s3">;</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">                </span></span><span class="s3">}</span><span class="s2"> </span><span class="s1">else</span><span class="s2"> </span><span class="s3">{</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">                    </span></span><span class="s2">//if node was not already visited then add it to the visited set</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">                    </span>visitedNodes</span><span class="s3">.</span><span class="s2">add</span><span class="s3">(</span><span class="s2">current</span><span class="s3">.</span><span class="s2">data</span><span class="s3">);</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">                    </span></span><span class="s2">//moving on to next element in the list</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">                    </span>prevNode </span><span class="s3">=</span><span class="s2"> current</span><span class="s3">;</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">                    </span>current </span><span class="s3">=</span><span class="s2"> current</span><span class="s3">.</span><span class="s2">nextNode</span><span class="s3">;</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">                </span></span><span class="s3">}</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">            </span></span><span class="s3">}</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s3">}</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s3">}</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s1">public</span><span class="s2"> </span><span class="s1">static</span><span class="s2"> </span><span class="s1">void</span><span class="s2"> main</span><span class="s3">(</span><span class="s2">String args</span><span class="s3">[])</span><span class="s2"> </span><span class="s3">{</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>SinglyLinkedList</span><span class="s3">&lt;</span><span class="s2">Integer</span><span class="s3">&gt;</span><span class="s2"> list </span><span class="s3">=</span><span class="s2"> </span><span class="s1">new</span><span class="s2"> SinglyLinkedList</span><span class="s3">&lt;</span><span class="s2">Integer</span><span class="s3">&gt;();</span><span class="s2"> </span><span class="s6">// created linked list</span></p>
+<p class="p3"><span class="s5"></span><br></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s1">for</span><span class="s3">(</span><span class="s1">int</span><span class="s2"> i </span><span class="s3">=</span><span class="s2"> </span><span class="s7">1</span><span class="s3">;</span><span class="s2"> i </span><span class="s3">&lt;=</span><span class="s2"> </span><span class="s7">8</span><span class="s3">;</span><span class="s2"> i</span><span class="s3">++)</span><span class="s2"> </span><span class="s3">{</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">            </span>list</span><span class="s3">.</span><span class="s2">insertAtHead</span><span class="s3">(</span><span class="s2">i</span><span class="s3">);</span><span class="s2"><span class="Apple-converted-space">      </span></span><span class="s6">// inserting data in list</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s3">}</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s2">//inserting duplicates</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>list</span><span class="s3">.</span><span class="s2">insertAtHead</span><span class="s3">(</span><span class="s7">2</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>list</span><span class="s3">.</span><span class="s2">insertAtHead</span><span class="s3">(</span><span class="s7">4</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>list</span><span class="s3">.</span><span class="s2">insertAtHead</span><span class="s3">(</span><span class="s7">1</span><span class="s3">);</span></p>
+<p class="p3"><span class="s2"><span class="Apple-converted-space">        </span></span></p>
+<p class="p4"><span class="s4"><span class="Apple-converted-space">        </span>System</span><span class="s3">.</span><span class="s4">out</span><span class="s3">.</span><span class="s4">println</span><span class="s3">(</span><span class="s2">"List before deleting duplicates from list :"</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>list</span><span class="s3">.</span><span class="s2">printList</span><span class="s3">();</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">        </span>removeDuplicatesWithHashing</span><span class="s3">(</span><span class="s4">list</span><span class="s3">);</span><span class="s4"> </span><span class="s2">// calling removeDuplicatesWithHashing function</span></p>
+<p class="p4"><span class="s4"><span class="Apple-converted-space">        </span>System</span><span class="s3">.</span><span class="s4">out</span><span class="s3">.</span><span class="s4">println</span><span class="s3">(</span><span class="s2">"List after deleting duplicates from list :"</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>list</span><span class="s3">.</span><span class="s2">printList</span><span class="s3">();</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s3">}</span></p>
+<p class="p5"><span class="s2">}</span></p>
+</body>
+</html>

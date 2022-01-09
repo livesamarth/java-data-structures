@@ -1,0 +1,60 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="1894.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #cacaca; -webkit-text-stroke: #cacaca}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #4f7b3d; -webkit-text-stroke: #4f7b3d}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #d4d4d4; -webkit-text-stroke: #d4d4d4}
+    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #cacaca; -webkit-text-stroke: #cacaca; min-height: 16.0px}
+    span.s1 {font-kerning: none; color: #4689cc; background-color: #171717; -webkit-text-stroke: 0px #4689cc}
+    span.s2 {font-kerning: none; background-color: #171717}
+    span.s3 {font-kerning: none; color: #d4d4d4; background-color: #171717; -webkit-text-stroke: 0px #d4d4d4}
+    span.s4 {font-kerning: none; color: #cacaca; background-color: #171717; -webkit-text-stroke: 0px #cacaca}
+    span.s5 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">public</span><span class="s2"> </span><span class="s1">class</span><span class="s2"> MinStack </span><span class="s3">{</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s1">int</span><span class="s2"> maxSize</span><span class="s3">;</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span>Stack</span><span class="s3">&lt;</span><span class="s2">Integer</span><span class="s3">&gt;</span><span class="s2"> mainStack</span><span class="s3">;</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span>Stack</span><span class="s3">&lt;</span><span class="s2">Integer</span><span class="s3">&gt;</span><span class="s2"> minStack</span><span class="s3">;</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s2">//constructor</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s1">public</span><span class="s2"> MinStack</span><span class="s3">(</span><span class="s1">int</span><span class="s2"> maxSize</span><span class="s3">)</span><span class="s2"> </span><span class="s3">{</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s2">//We will use two stacks mainStack to hold original values</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s2">//and minStack to hold minimum values. Top of minStack will always</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s2">//be the minimum value from mainStack</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s1">this</span><span class="s3">.</span><span class="s2">maxSize </span><span class="s3">=</span><span class="s2"> maxSize</span><span class="s3">;</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>mainStack </span><span class="s3">=</span><span class="s2"> </span><span class="s1">new</span><span class="s2"> Stack&lt;&gt;</span><span class="s3">(</span><span class="s2">maxSize</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>minStack </span><span class="s3">=</span><span class="s2"> </span><span class="s1">new</span><span class="s2"> Stack&lt;&gt;</span><span class="s3">(</span><span class="s2">maxSize</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s3">}</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s2">//removes and returns value from stack</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s1">public</span><span class="s2"> </span><span class="s1">int</span><span class="s2"> pop</span><span class="s3">(){</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s2">//1. Pop element from minStack to make it sync with mainStack,</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s2">//2. Pop element from mainStack and return that value</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>minStack</span><span class="s3">.</span><span class="s2">pop</span><span class="s3">();</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s1">return</span><span class="s2"> mainStack</span><span class="s3">.</span><span class="s2">pop</span><span class="s3">();</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s3">}</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s2">//pushes value into the stack</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s1">public</span><span class="s2"> </span><span class="s1">void</span><span class="s2"> push</span><span class="s3">(</span><span class="s2">Integer value</span><span class="s3">){</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s2">//1. Push value in mainStack and check value with the top value of minStack</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s2">//2. If value is greater than top, then push top in minStack</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s2">//else push value in minStack</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>mainStack</span><span class="s3">.</span><span class="s2">push</span><span class="s3">(</span><span class="s2">value</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s1">if</span><span class="s3">(!</span><span class="s2">minStack</span><span class="s3">.</span><span class="s2">isEmpty</span><span class="s3">()</span><span class="s2"> </span><span class="s3">&amp;&amp;</span><span class="s2"> minStack</span><span class="s3">.</span><span class="s2">top</span><span class="s3">()</span><span class="s2"> </span><span class="s3">&lt;</span><span class="s2"> value</span><span class="s3">)</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">            </span>minStack</span><span class="s3">.</span><span class="s2">push</span><span class="s3">(</span><span class="s2">minStack</span><span class="s3">.</span><span class="s2">top</span><span class="s3">());</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s1">else</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">            </span>minStack</span><span class="s3">.</span><span class="s2">push</span><span class="s3">(</span><span class="s2">value</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s3">}</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s2">//returns minimum value in O(1)</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s1">public</span><span class="s2"> </span><span class="s1">int</span><span class="s2"> min</span><span class="s3">(){</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s1">return</span><span class="s2"> minStack</span><span class="s3">.</span><span class="s2">top</span><span class="s3">();</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s3">}</span></p>
+<p class="p3"><span class="s2">}</span></p>
+<p class="p4"><span class="s5"></span><br></p>
+</body>
+</html>

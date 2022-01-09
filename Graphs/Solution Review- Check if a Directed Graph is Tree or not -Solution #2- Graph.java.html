@@ -1,0 +1,71 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="1894.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #4689cc; -webkit-text-stroke: #4689cc}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #cacaca; -webkit-text-stroke: #cacaca}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #cacaca; -webkit-text-stroke: #cacaca; min-height: 16.0px}
+    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #bf5053; -webkit-text-stroke: #bf5053}
+    p.p5 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #4f7b3d; -webkit-text-stroke: #4f7b3d}
+    p.p6 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #c27e65; -webkit-text-stroke: #c27e65}
+    p.p7 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #d4d4d4; -webkit-text-stroke: #d4d4d4}
+    span.s1 {font-kerning: none; background-color: #171717}
+    span.s2 {font-kerning: none; color: #cacaca; background-color: #171717; -webkit-text-stroke: 0px #cacaca}
+    span.s3 {font-kerning: none; color: #d4d4d4; background-color: #171717; -webkit-text-stroke: 0px #d4d4d4}
+    span.s4 {font-kerning: none; color: #4689cc; background-color: #171717; -webkit-text-stroke: 0px #4689cc}
+    span.s5 {font-kerning: none}
+    span.s6 {font-kerning: none; color: #c27e65; background-color: #171717; -webkit-text-stroke: 0px #c27e65}
+    span.s7 {font-kerning: none; color: #a7c598; background-color: #171717; -webkit-text-stroke: 0px #a7c598}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">public</span><span class="s2"> </span><span class="s1">class</span><span class="s2"> Graph</span><span class="s3">{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s4">int</span><span class="s1"> vertices</span><span class="s3">;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>DoublyLinkedList</span><span class="s3">&lt;</span><span class="s1">Integer</span><span class="s3">&gt;</span><span class="s1"> adjacencyList</span><span class="s3">[];</span></p>
+<p class="p3"><span class="s5"></span><br></p>
+<p class="p4"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s1">@SuppressWarnings</span><span class="s3">(</span><span class="s6">"unchecked"</span><span class="s3">)</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s4">public</span><span class="s1"> Graph</span><span class="s3">(</span><span class="s4">int</span><span class="s1"> vertices</span><span class="s3">)</span><span class="s1"> </span><span class="s3">{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s4">this</span><span class="s3">.</span><span class="s1">vertices </span><span class="s3">=</span><span class="s1"> vertices</span><span class="s3">;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>adjacencyList </span><span class="s3">=</span><span class="s1"> </span><span class="s4">new</span><span class="s1"> DoublyLinkedList</span><span class="s3">[</span><span class="s1">vertices</span><span class="s3">];</span></p>
+<p class="p3"><span class="s5"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s4">for</span><span class="s1"> </span><span class="s3">(</span><span class="s4">int</span><span class="s1"> i </span><span class="s3">=</span><span class="s1"> </span><span class="s7">0</span><span class="s3">;</span><span class="s1"> i </span><span class="s3">&lt;</span><span class="s1"> vertices</span><span class="s3">;</span><span class="s1"> i</span><span class="s3">++)</span><span class="s1"> </span><span class="s3">{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>adjacencyList</span><span class="s3">[</span><span class="s1">i</span><span class="s3">]</span><span class="s1"> </span><span class="s3">=</span><span class="s1"> </span><span class="s4">new</span><span class="s1"> DoublyLinkedList&lt;&gt;</span><span class="s3">();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s3">}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s3">}</span></p>
+<p class="p3"><span class="s5"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s4">public</span><span class="s1"> </span><span class="s4">void</span><span class="s1"> addEdge</span><span class="s3">(</span><span class="s4">int</span><span class="s1"> source</span><span class="s3">,</span><span class="s1"> </span><span class="s4">int</span><span class="s1"> destination</span><span class="s3">){</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s4">this</span><span class="s3">.</span><span class="s1">adjacencyList</span><span class="s3">[</span><span class="s1">source</span><span class="s3">].</span><span class="s1">insertAtEnd</span><span class="s3">(</span><span class="s1">destination</span><span class="s3">);</span></p>
+<p class="p3"><span class="s5"></span><br></p>
+<p class="p5"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s1">//for undirected graph uncomment the line below</span></p>
+<p class="p5"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s1">//this.adjacencyList[destination].insertAtEnd(source);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s3">}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s4">public</span><span class="s1"> </span><span class="s4">void</span><span class="s1"> printGraph</span><span class="s3">()</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s3">{</span></p>
+<p class="p6"><span class="s2"><span class="Apple-converted-space">        </span>System</span><span class="s3">.</span><span class="s2">out</span><span class="s3">.</span><span class="s2">println</span><span class="s3">(</span><span class="s1">"&gt;&gt;Adjacency List of Directed Graph&lt;&lt;"</span><span class="s3">);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s4">for</span><span class="s1"> </span><span class="s3">(</span><span class="s4">int</span><span class="s1"> i </span><span class="s3">=</span><span class="s1"> </span><span class="s7">0</span><span class="s3">;</span><span class="s1"> i </span><span class="s3">&lt;</span><span class="s1"> vertices</span><span class="s3">;</span><span class="s1"> i</span><span class="s3">++)</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s3">{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s4">if</span><span class="s3">(</span><span class="s1">adjacencyList</span><span class="s3">[</span><span class="s1">i</span><span class="s3">]!=</span><span class="s1">null</span><span class="s3">){</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s6">"|"</span><span class="s1"> </span><span class="s3">+</span><span class="s1"> i </span><span class="s3">+</span><span class="s1"> </span><span class="s6">"| =&gt; "</span><span class="s3">);</span></p>
+<p class="p3"><span class="s5"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>DoublyLinkedList</span><span class="s3">&lt;</span><span class="s1">Integer</span><span class="s3">&gt;.</span><span class="s1">Node temp </span><span class="s3">=</span><span class="s1"> adjacencyList</span><span class="s3">[</span><span class="s1">i</span><span class="s3">].</span><span class="s1">getHeadNode</span><span class="s3">();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s4">while</span><span class="s1"> </span><span class="s3">(</span><span class="s1">temp </span><span class="s3">!=</span><span class="s1"> null</span><span class="s3">)</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">{</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span>System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s6">"["</span><span class="s1"> </span><span class="s3">+</span><span class="s1"> temp</span><span class="s3">.</span><span class="s1">data </span><span class="s3">+</span><span class="s1"> </span><span class="s6">"] -&gt; "</span><span class="s3">);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span>temp </span><span class="s3">=</span><span class="s1"> temp</span><span class="s3">.</span><span class="s1">nextNode</span><span class="s3">;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s6">"null"</span><span class="s3">);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s4">else</span><span class="s3">{</span></p>
+<p class="p3"><span class="s5"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s6">"|"</span><span class="s1"> </span><span class="s3">+</span><span class="s1"> i </span><span class="s3">+</span><span class="s1"> </span><span class="s6">"| =&gt; "</span><span class="s3">+</span><span class="s1"> </span><span class="s6">"null"</span><span class="s3">);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s3">}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s3">}</span></p>
+<p class="p7"><span class="s1">}</span></p>
+</body>
+</html>

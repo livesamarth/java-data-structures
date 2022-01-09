@@ -1,0 +1,84 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="1894.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #cacaca; -webkit-text-stroke: #cacaca}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #4f7b3d; -webkit-text-stroke: #4f7b3d}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #cacaca; -webkit-text-stroke: #cacaca; min-height: 16.0px}
+    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #c27e65; -webkit-text-stroke: #c27e65}
+    p.p5 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #d4d4d4; -webkit-text-stroke: #d4d4d4}
+    span.s1 {font-kerning: none; color: #4689cc; background-color: #171717; -webkit-text-stroke: 0px #4689cc}
+    span.s2 {font-kerning: none; background-color: #171717}
+    span.s3 {font-kerning: none; color: #d4d4d4; background-color: #171717; -webkit-text-stroke: 0px #d4d4d4}
+    span.s4 {font-kerning: none; color: #cacaca; background-color: #171717; -webkit-text-stroke: 0px #cacaca}
+    span.s5 {font-kerning: none; color: #c27e65; background-color: #171717; -webkit-text-stroke: 0px #c27e65}
+    span.s6 {font-kerning: none; color: #a7c598; background-color: #171717; -webkit-text-stroke: 0px #a7c598}
+    span.s7 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">class</span><span class="s2"> Sort </span><span class="s3">{</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">  </span></span><span class="s2">//Recursive Function to generate all words in alphabetic order</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">  </span></span><span class="s1">public</span><span class="s2"> </span><span class="s1">static</span><span class="s2"> </span><span class="s1">void</span><span class="s2"> getWords</span><span class="s3">(</span><span class="s2">TrieNode root</span><span class="s3">,</span><span class="s2"> ArrayList </span><span class="s3">&lt;</span><span class="s2"> String </span><span class="s3">&gt;</span><span class="s2"> result</span><span class="s3">,</span><span class="s2"> </span><span class="s1">int</span><span class="s2"> level</span><span class="s3">,</span><span class="s2"> </span><span class="s1">char</span><span class="s3">[]</span><span class="s2"> str</span><span class="s3">)</span><span class="s2"> </span><span class="s3">{</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s2">//Leaf denotes end of a word</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s1">if</span><span class="s2"> </span><span class="s3">(</span><span class="s2">root</span><span class="s3">.</span><span class="s2">isEndWord</span><span class="s3">)</span><span class="s2"> </span><span class="s3">{</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">      </span></span><span class="s2">//current word is stored till the 'level' in the character array</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">      </span>String temp </span><span class="s3">=</span><span class="s2"> </span><span class="s5">""</span><span class="s3">;</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">      </span></span><span class="s1">for</span><span class="s2"> </span><span class="s3">(</span><span class="s1">int</span><span class="s2"> x </span><span class="s3">=</span><span class="s2"> </span><span class="s6">0</span><span class="s3">;</span><span class="s2"> x </span><span class="s3">&lt;</span><span class="s2"> level</span><span class="s3">;</span><span class="s2"> x</span><span class="s3">++)</span><span class="s2"> </span><span class="s3">{</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>temp </span><span class="s3">+=</span><span class="s2"> Character</span><span class="s3">.</span><span class="s2">toString</span><span class="s3">(</span><span class="s2">str</span><span class="s3">[</span><span class="s2">x</span><span class="s3">]);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">      </span></span><span class="s3">}</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">      </span>result</span><span class="s3">.</span><span class="s2">add</span><span class="s3">(</span><span class="s2">temp</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s3">}</span></p>
+<p class="p3"><span class="s7"></span><br></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s1">for</span><span class="s2"> </span><span class="s3">(</span><span class="s1">int</span><span class="s2"> i </span><span class="s3">=</span><span class="s2"> </span><span class="s6">0</span><span class="s3">;</span><span class="s2"> i </span><span class="s3">&lt;</span><span class="s2"> </span><span class="s6">26</span><span class="s3">;</span><span class="s2"> i</span><span class="s3">++)</span><span class="s2"> </span><span class="s3">{</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">      </span></span><span class="s1">if</span><span class="s2"> </span><span class="s3">(</span><span class="s2">root</span><span class="s3">.</span><span class="s2">children</span><span class="s3">[</span><span class="s2">i</span><span class="s3">]</span><span class="s2"> </span><span class="s3">!=</span><span class="s2"> null</span><span class="s3">)</span><span class="s2"> </span><span class="s3">{</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s2">//Non-null child, so add that index to the character array</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>str</span><span class="s3">[</span><span class="s2">level</span><span class="s3">]</span><span class="s2"> </span><span class="s3">=</span><span class="s2"> </span><span class="s3">(</span><span class="s1">char</span><span class="s3">)(</span><span class="s2">i </span><span class="s3">+</span><span class="s2"> </span><span class="s5">'a'</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>getWords</span><span class="s3">(</span><span class="s2">root</span><span class="s3">.</span><span class="s2">children</span><span class="s3">[</span><span class="s2">i</span><span class="s3">],</span><span class="s2"> result</span><span class="s3">,</span><span class="s2"> level </span><span class="s3">+</span><span class="s2"> </span><span class="s6">1</span><span class="s3">,</span><span class="s2"> str</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">      </span></span><span class="s3">}</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s3">}</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">  </span></span><span class="s3">}</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">  </span></span><span class="s1">public</span><span class="s2"> </span><span class="s1">static</span><span class="s2"> ArrayList</span><span class="s3">&lt;</span><span class="s2">String</span><span class="s3">&gt;</span><span class="s2"> sortArray</span><span class="s3">(</span><span class="s2">String</span><span class="s3">[]</span><span class="s2"> arr</span><span class="s3">){</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span>ArrayList</span><span class="s3">&lt;</span><span class="s2">String</span><span class="s3">&gt;</span><span class="s2"> result </span><span class="s3">=</span><span class="s2"> </span><span class="s1">new</span><span class="s2"> ArrayList</span><span class="s3">&lt;</span><span class="s2">String</span><span class="s3">&gt;();</span></p>
+<p class="p3"><span class="s7"></span><br></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s2">//Creating Trie and Inserting words from array</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span>Trie trie </span><span class="s3">=</span><span class="s2"> </span><span class="s1">new</span><span class="s2"> Trie</span><span class="s3">();</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s1">for</span><span class="s2"> </span><span class="s3">(</span><span class="s1">int</span><span class="s2"> x </span><span class="s3">=</span><span class="s2"> </span><span class="s6">0</span><span class="s3">;</span><span class="s2"> x </span><span class="s3">&lt;</span><span class="s2"> arr</span><span class="s3">.</span><span class="s2">length </span><span class="s3">;</span><span class="s2"> x</span><span class="s3">++)</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">      </span>trie</span><span class="s3">.</span><span class="s2">insert</span><span class="s3">(</span><span class="s2">arr</span><span class="s3">[</span><span class="s2">x</span><span class="s3">]);</span></p>
+<p class="p3"><span class="s7"></span><br></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s1">char</span><span class="s3">[]</span><span class="s2"> char_arr </span><span class="s3">=</span><span class="s2"> </span><span class="s1">new</span><span class="s2"> </span><span class="s1">char</span><span class="s3">[</span><span class="s6">20</span><span class="s3">];</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span>getWords</span><span class="s3">(</span><span class="s2">trie</span><span class="s3">.</span><span class="s2">getRoot</span><span class="s3">(),</span><span class="s2">result</span><span class="s3">,</span><span class="s6">0</span><span class="s3">,</span><span class="s2">char_arr</span><span class="s3">);</span><span class="s2"> <span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s1">return</span><span class="s2"> result</span><span class="s3">;</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">  </span></span><span class="s3">}</span></p>
+<p class="p3"><span class="s7"></span><br></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">  </span></span><span class="s1">public</span><span class="s2"> </span><span class="s1">static</span><span class="s2"> </span><span class="s1">void</span><span class="s2"> main</span><span class="s3">(</span><span class="s2">String args</span><span class="s3">[])</span><span class="s2"> </span><span class="s3">{</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s2">// Input keys (use only 'a' through 'z' and lower case)</span></p>
+<p class="p4"><span class="s4"><span class="Apple-converted-space">    </span>String keys</span><span class="s3">[]</span><span class="s4"> </span><span class="s3">=</span><span class="s4"> </span><span class="s3">{</span><span class="s2">"the"</span><span class="s3">,</span><span class="s4"> </span><span class="s2">"a"</span><span class="s3">,</span><span class="s4"> </span><span class="s2">"there"</span><span class="s3">,</span><span class="s4"> </span><span class="s2">"answer"</span><span class="s3">,</span><span class="s4"> </span><span class="s2">"any"</span><span class="s3">,</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">                     </span></span><span class="s5">"by"</span><span class="s3">,</span><span class="s2"> </span><span class="s5">"bye"</span><span class="s3">,</span><span class="s2"> </span><span class="s5">"their"</span><span class="s3">,</span><span class="s5">"abc"</span><span class="s3">};</span></p>
+<p class="p3"><span class="s2"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span>Trie t </span><span class="s3">=</span><span class="s2"> </span><span class="s1">new</span><span class="s2"> Trie</span><span class="s3">();</span></p>
+<p class="p3"><span class="s7"></span><br></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span>System</span><span class="s3">.</span><span class="s2">out</span><span class="s3">.</span><span class="s2">println</span><span class="s3">(</span><span class="s5">"Keys: "</span><span class="s3">+</span><span class="s2"> Arrays</span><span class="s3">.</span><span class="s2">toString</span><span class="s3">(</span><span class="s2">keys</span><span class="s3">));</span></p>
+<p class="p3"><span class="s7"></span><br></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">    </span></span><span class="s2">// Construct trie</span></p>
+<p class="p3"><span class="s7"></span><br></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s1">for</span><span class="s2"> </span><span class="s3">(</span><span class="s1">int</span><span class="s2"> i </span><span class="s3">=</span><span class="s2"> </span><span class="s6">0</span><span class="s3">;</span><span class="s2"> i </span><span class="s3">&lt;</span><span class="s2"> keys</span><span class="s3">.</span><span class="s2">length </span><span class="s3">;</span><span class="s2"> i</span><span class="s3">++)</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">      </span>t</span><span class="s3">.</span><span class="s2">insert</span><span class="s3">(</span><span class="s2">keys</span><span class="s3">[</span><span class="s2">i</span><span class="s3">]);</span></p>
+<p class="p3"><span class="s7"></span><br></p>
+<p class="p3"><span class="s7"></span><br></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span>ArrayList </span><span class="s3">&lt;</span><span class="s2"> String </span><span class="s3">&gt;</span><span class="s2"> list </span><span class="s3">=</span><span class="s2"> sortArray</span><span class="s3">(</span><span class="s2">keys</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s1">for</span><span class="s3">(</span><span class="s1">int</span><span class="s2"> i </span><span class="s3">=</span><span class="s2"> </span><span class="s6">0</span><span class="s3">;</span><span class="s2"> i </span><span class="s3">&lt;</span><span class="s2"> list</span><span class="s3">.</span><span class="s2">size</span><span class="s3">();</span><span class="s2"> i</span><span class="s3">++)</span><span class="s2"> </span><span class="s3">{</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">      </span>System</span><span class="s3">.</span><span class="s2">out</span><span class="s3">.</span><span class="s2">println</span><span class="s3">(</span><span class="s2">list</span><span class="s3">.</span><span class="s2">get</span><span class="s3">(</span><span class="s2">i</span><span class="s3">));</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s3">}</span></p>
+<p class="p3"><span class="s7"></span><br></p>
+<p class="p3"><span class="s7"></span><br></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">  </span></span><span class="s3">}</span></p>
+<p class="p3"><span class="s7"></span><br></p>
+<p class="p5"><span class="s2">}</span></p>
+</body>
+</html>

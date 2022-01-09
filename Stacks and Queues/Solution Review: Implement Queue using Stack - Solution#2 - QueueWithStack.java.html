@@ -1,0 +1,61 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="1894.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #cacaca; -webkit-text-stroke: #cacaca}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #4f7b3d; -webkit-text-stroke: #4f7b3d}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #cacaca; -webkit-text-stroke: #cacaca; min-height: 16.0px}
+    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #d4d4d4; -webkit-text-stroke: #d4d4d4}
+    span.s1 {font-kerning: none; color: #4689cc; background-color: #171717; -webkit-text-stroke: 0px #4689cc}
+    span.s2 {font-kerning: none; background-color: #171717}
+    span.s3 {font-kerning: none; color: #d4d4d4; background-color: #171717; -webkit-text-stroke: 0px #d4d4d4}
+    span.s4 {font-kerning: none; color: #cacaca; background-color: #171717; -webkit-text-stroke: 0px #cacaca}
+    span.s5 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">class</span><span class="s2"> QueueWithStack </span><span class="s3">&lt;</span><span class="s2">V</span><span class="s3">&gt;</span><span class="s2"> </span><span class="s3">{</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">  </span></span><span class="s2">//We can use 2 stacks for this purpose, stack1 to store original values</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">  </span></span><span class="s2">//and stack2 which will help in dequeue operation.</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span>Stack</span><span class="s3">&lt;</span><span class="s2">V</span><span class="s3">&gt;</span><span class="s2"> stack1</span><span class="s3">;</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span>Stack</span><span class="s3">&lt;</span><span class="s2">V</span><span class="s3">&gt;</span><span class="s2"> stack2</span><span class="s3">;</span></p>
+<p class="p3"><span class="s5"></span><br></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s1">public</span><span class="s2"> QueueWithStack</span><span class="s3">(</span><span class="s1">int</span><span class="s2"> maxSize</span><span class="s3">){</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>stack1 </span><span class="s3">=</span><span class="s2"> </span><span class="s1">new</span><span class="s2"> Stack&lt;&gt;</span><span class="s3">(</span><span class="s2">maxSize</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>stack2 </span><span class="s3">=</span><span class="s2"> </span><span class="s1">new</span><span class="s2"> Stack&lt;&gt;</span><span class="s3">(</span><span class="s2">maxSize</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s3">}</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s1">public</span><span class="s2"> </span><span class="s1">boolean</span><span class="s2"> isEmpty</span><span class="s3">(){</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">      </span></span><span class="s1">return</span><span class="s2"> </span><span class="s3">(</span><span class="s2">stack1</span><span class="s3">.</span><span class="s2">isEmpty</span><span class="s3">()</span><span class="s2"> </span><span class="s3">&amp;&amp;</span><span class="s2"> stack2</span><span class="s3">.</span><span class="s2">isEmpty</span><span class="s3">());</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s3">}</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s1">public</span><span class="s2"> </span><span class="s1">void</span><span class="s2"> enqueue</span><span class="s3">(</span><span class="s2">V value</span><span class="s3">){</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>stack1</span><span class="s3">.</span><span class="s2">push</span><span class="s3">(</span><span class="s2">value</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s3">}</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s1">public</span><span class="s2"> V dequeue</span><span class="s3">(){</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s2">//return null if both the stacks are empty<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s1">if</span><span class="s2"> </span><span class="s3">(</span><span class="s2">isEmpty</span><span class="s3">()){</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">          </span></span><span class="s1">return</span><span class="s2"> null</span><span class="s3">;</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s3">}</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s1">else</span><span class="s2"> </span><span class="s1">if</span><span class="s2"> </span><span class="s3">(</span><span class="s2">stack2</span><span class="s3">.</span><span class="s2">isEmpty</span><span class="s3">()){</span><span class="s2"><span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">          </span></span><span class="s2">//if stack2 is empty, we pop all the elements</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">          </span></span><span class="s2">//from stack1 and push them to the stack2</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">          </span></span><span class="s1">while</span><span class="s3">(!</span><span class="s2">stack1</span><span class="s3">.</span><span class="s2">isEmpty</span><span class="s3">()){</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">            </span>stack2</span><span class="s3">.</span><span class="s2">push</span><span class="s3">(</span><span class="s2">stack1</span><span class="s3">.</span><span class="s2">pop</span><span class="s3">());</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">          </span></span><span class="s3">}</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">          </span></span><span class="s2">//finally, we return the top of stack2</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">          </span></span><span class="s1">return</span><span class="s2"> stack2</span><span class="s3">.</span><span class="s2">pop</span><span class="s3">();</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s3">}</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s1">else</span><span class="s3">{</span><span class="s2"><span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">          </span></span><span class="s2">//if none of the above conditions are true</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">          </span></span><span class="s2">//we will simply return the top of stack2</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">          </span></span><span class="s1">return</span><span class="s2"> stack2</span><span class="s3">.</span><span class="s2">pop</span><span class="s3">();</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s3">}</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s3">}</span></p>
+<p class="p3"><span class="s5"></span><br></p>
+<p class="p4"><span class="s2">}</span></p>
+</body>
+</html>

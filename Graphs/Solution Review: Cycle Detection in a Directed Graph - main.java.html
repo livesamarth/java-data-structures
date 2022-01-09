@@ -1,0 +1,87 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="1894.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #cacaca; -webkit-text-stroke: #cacaca}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #cacaca; -webkit-text-stroke: #cacaca; min-height: 16.0px}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #4f7b3d; -webkit-text-stroke: #4f7b3d}
+    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #4689cc; -webkit-text-stroke: #4689cc}
+    p.p5 {margin: 0.0px 0.0px 0.0px 0.0px; line-height: 21.0px; font: 14.0px Menlo; color: #d4d4d4; -webkit-text-stroke: #d4d4d4}
+    span.s1 {font-kerning: none; color: #4689cc; background-color: #171717; -webkit-text-stroke: 0px #4689cc}
+    span.s2 {font-kerning: none; background-color: #171717}
+    span.s3 {font-kerning: none; color: #d4d4d4; background-color: #171717; -webkit-text-stroke: 0px #d4d4d4}
+    span.s4 {font-kerning: none}
+    span.s5 {font-kerning: none; color: #cacaca; background-color: #171717; -webkit-text-stroke: 0px #cacaca}
+    span.s6 {font-kerning: none; color: #a7c598; background-color: #171717; -webkit-text-stroke: 0px #a7c598}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">class</span><span class="s2"> CheckCycle </span><span class="s3">{</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s1">public</span><span class="s2"> </span><span class="s1">static</span><span class="s2"> </span><span class="s1">boolean</span><span class="s2"> detectCycle</span><span class="s3">(</span><span class="s2">Graph g</span><span class="s3">){</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s1">int</span><span class="s2"> num_of_vertices </span><span class="s3">=</span><span class="s2"> g</span><span class="s3">.</span><span class="s2">vertices</span><span class="s3">;</span></p>
+<p class="p2"><span class="s4"></span><br></p>
+<p class="p3"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s2">//Boolean Array to hold the history of visited nodes (by default-false)</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s1">boolean</span><span class="s3">[]</span><span class="s2"> visited </span><span class="s3">=</span><span class="s2"> </span><span class="s1">new</span><span class="s2"> </span><span class="s1">boolean</span><span class="s2"> </span><span class="s3">[</span><span class="s2">num_of_vertices</span><span class="s3">];</span></p>
+<p class="p3"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s2">//Holds a flag if the node is currently in Stack or not (by default- false)</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s1">boolean</span><span class="s3">[]</span><span class="s2"> stackFlag </span><span class="s3">=</span><span class="s2"> </span><span class="s1">new</span><span class="s2"> </span><span class="s1">boolean</span><span class="s3">[</span><span class="s2">num_of_vertices</span><span class="s3">];</span></p>
+<p class="p2"><span class="s4"></span><br></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s1">for</span><span class="s2"> </span><span class="s3">(</span><span class="s1">int</span><span class="s2"> i </span><span class="s3">=</span><span class="s2"> </span><span class="s6">0</span><span class="s3">;</span><span class="s2"> i </span><span class="s3">&lt;</span><span class="s2"> num_of_vertices</span><span class="s3">;</span><span class="s2"> i</span><span class="s3">++){</span></p>
+<p class="p3"><span class="s5"><span class="Apple-converted-space">            </span></span><span class="s2">//Check cyclic on each node</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">            </span></span><span class="s1">if</span><span class="s2"> </span><span class="s3">(</span><span class="s2">cyclic</span><span class="s3">(</span><span class="s2">g</span><span class="s3">,</span><span class="s2"> i</span><span class="s3">,</span><span class="s2"> visited</span><span class="s3">,</span><span class="s2"> stackFlag</span><span class="s3">)){</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">                </span></span><span class="s1">return</span><span class="s2"> </span><span class="s1">true</span><span class="s3">;</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">            </span></span><span class="s3">}</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s3">}</span></p>
+<p class="p4"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s2">return</span><span class="s5"> </span><span class="s2">false</span><span class="s3">;</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s3">}</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s1">public</span><span class="s2"> </span><span class="s1">static</span><span class="s2"> </span><span class="s1">boolean</span><span class="s2"> cyclic</span><span class="s3">(</span><span class="s2">Graph g</span><span class="s3">,</span><span class="s2"> </span><span class="s1">int</span><span class="s2"> v</span><span class="s3">,</span><span class="s2"> </span><span class="s1">boolean</span><span class="s3">[]</span><span class="s2"> visited</span><span class="s3">,</span><span class="s2"> </span><span class="s1">boolean</span><span class="s3">[]</span><span class="s2"> stackFlag</span><span class="s3">){</span></p>
+<p class="p3"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s2">//if node is currently in stack that means we have found a cycle</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s1">if</span><span class="s2"> </span><span class="s3">(</span><span class="s2">stackFlag</span><span class="s3">[</span><span class="s2">v</span><span class="s3">])</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">            </span></span><span class="s1">return</span><span class="s2"> </span><span class="s1">true</span><span class="s3">;</span></p>
+<p class="p2"><span class="s4"></span><br></p>
+<p class="p3"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s2">//if it is already visited (and not in Stack) then there is no cycle</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s1">if</span><span class="s2"> </span><span class="s3">(</span><span class="s2">visited</span><span class="s3">[</span><span class="s2">v</span><span class="s3">])</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">            </span></span><span class="s1">return</span><span class="s2"> </span><span class="s1">false</span><span class="s3">;</span></p>
+<p class="p2"><span class="s4"></span><br></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>visited</span><span class="s3">[</span><span class="s2">v</span><span class="s3">]</span><span class="s2"> </span><span class="s3">=</span><span class="s2"> </span><span class="s1">true</span><span class="s3">;</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>stackFlag</span><span class="s3">[</span><span class="s2">v</span><span class="s3">]</span><span class="s2"> </span><span class="s3">=</span><span class="s2"> </span><span class="s1">true</span><span class="s3">;</span></p>
+<p class="p2"><span class="s4"></span><br></p>
+<p class="p3"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s2">// check adjacency list of the node</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>DoublyLinkedList</span><span class="s3">&lt;</span><span class="s2">Integer</span><span class="s3">&gt;.</span><span class="s2">Node temp </span><span class="s3">=</span><span class="s2"> null</span><span class="s3">;</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s1">if</span><span class="s2"> </span><span class="s3">(</span><span class="s2">g</span><span class="s3">.</span><span class="s2">adjacencyList</span><span class="s3">[</span><span class="s2">v</span><span class="s3">]</span><span class="s2"> </span><span class="s3">!=</span><span class="s2"> null</span><span class="s3">)</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">            </span>temp </span><span class="s3">=</span><span class="s2"> g</span><span class="s3">.</span><span class="s2">adjacencyList</span><span class="s3">[</span><span class="s2">v</span><span class="s3">].</span><span class="s2">headNode</span><span class="s3">;</span></p>
+<p class="p2"><span class="s4"></span><br></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s1">while</span><span class="s2"> </span><span class="s3">(</span><span class="s2">temp </span><span class="s3">!=</span><span class="s2"> null</span><span class="s3">)</span><span class="s2"> </span><span class="s3">{</span></p>
+<p class="p3"><span class="s5"><span class="Apple-converted-space">            </span></span><span class="s2">//run cyclic function recursively on each outgowing path</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">            </span></span><span class="s1">if</span><span class="s3">(</span><span class="s2">cyclic</span><span class="s3">(</span><span class="s2">g</span><span class="s3">,</span><span class="s2"> temp</span><span class="s3">.</span><span class="s2">data</span><span class="s3">,</span><span class="s2"> visited</span><span class="s3">,</span><span class="s2"> stackFlag</span><span class="s3">)){</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">                </span></span><span class="s1">return</span><span class="s2"> </span><span class="s1">true</span><span class="s3">;</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">            </span></span><span class="s3">}</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">            </span>temp </span><span class="s3">=</span><span class="s2"> temp</span><span class="s3">.</span><span class="s2">nextNode</span><span class="s3">;</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span></span><span class="s3">}</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>stackFlag</span><span class="s3">[</span><span class="s2">v</span><span class="s3">]</span><span class="s2"> </span><span class="s3">=</span><span class="s2"> </span><span class="s1">false</span><span class="s3">;</span></p>
+<p class="p2"><span class="s4"></span><br></p>
+<p class="p4"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s2">return</span><span class="s5"> </span><span class="s2">false</span><span class="s3">;</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s3">}</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">    </span></span><span class="s1">public</span><span class="s2"> </span><span class="s1">static</span><span class="s2"> </span><span class="s1">void</span><span class="s2"> main</span><span class="s3">(</span><span class="s2">String args</span><span class="s3">[])</span><span class="s2"> </span><span class="s3">{</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>Graph g1 </span><span class="s3">=</span><span class="s2"> </span><span class="s1">new</span><span class="s2"> Graph</span><span class="s3">(</span><span class="s6">4</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>g1</span><span class="s3">.</span><span class="s2">addEdge</span><span class="s3">(</span><span class="s6">0</span><span class="s3">,</span><span class="s6">1</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>g1</span><span class="s3">.</span><span class="s2">addEdge</span><span class="s3">(</span><span class="s6">1</span><span class="s3">,</span><span class="s6">2</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>g1</span><span class="s3">.</span><span class="s2">addEdge</span><span class="s3">(</span><span class="s6">1</span><span class="s3">,</span><span class="s6">3</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>g1</span><span class="s3">.</span><span class="s2">addEdge</span><span class="s3">(</span><span class="s6">3</span><span class="s3">,</span><span class="s6">0</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>g1</span><span class="s3">.</span><span class="s2">printGraph</span><span class="s3">();</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>System</span><span class="s3">.</span><span class="s2">out</span><span class="s3">.</span><span class="s2">println</span><span class="s3">(</span><span class="s2">detectCycle</span><span class="s3">(</span><span class="s2">g1</span><span class="s3">));</span></p>
+<p class="p2"><span class="s4"></span><br></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>System</span><span class="s3">.</span><span class="s2">out</span><span class="s3">.</span><span class="s2">println</span><span class="s3">();</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>Graph g2 </span><span class="s3">=</span><span class="s2"> </span><span class="s1">new</span><span class="s2"> Graph</span><span class="s3">(</span><span class="s6">3</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>g2</span><span class="s3">.</span><span class="s2">addEdge</span><span class="s3">(</span><span class="s6">0</span><span class="s3">,</span><span class="s6">1</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>g2</span><span class="s3">.</span><span class="s2">addEdge</span><span class="s3">(</span><span class="s6">1</span><span class="s3">,</span><span class="s6">2</span><span class="s3">);</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>g2</span><span class="s3">.</span><span class="s2">printGraph</span><span class="s3">();</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">        </span>System</span><span class="s3">.</span><span class="s2">out</span><span class="s3">.</span><span class="s2">println</span><span class="s3">(</span><span class="s2">detectCycle</span><span class="s3">(</span><span class="s2">g2</span><span class="s3">));</span></p>
+<p class="p1"><span class="s2"><span class="Apple-converted-space">  </span></span><span class="s3">}</span></p>
+<p class="p5"><span class="s2">}</span></p>
+</body>
+</html>
